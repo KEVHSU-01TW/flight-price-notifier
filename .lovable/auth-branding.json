@@ -1,0 +1,16 @@
+{
+  "appName": "Flight Price Notifier",
+  "theme": {
+    "dark": {
+      "background": "#0c0b10",
+      "foreground": "#f5f4f8",
+      "primary": "#7950ed",
+      "primaryForeground": "#ffffff",
+      "mutedForeground": "#aaa5b5",
+      "border": "#302b3c",
+      "ring": "#b69aff"
+    },
+    "radiusPx": 10,
+    "colorScheme": "COLOR_SCHEME_DARK"
+  }
+}
