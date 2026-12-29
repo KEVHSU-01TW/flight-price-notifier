@@ -2,7 +2,9 @@
 // only re-created when deleted.
 import { createAuthServer, type AuthServer } from "@lovable.dev/lovable-auth-js/server";
 
-import { AUTH_SETUP } from "@/integrations/auth/setup";
+// Relative import, not the "@/" alias: the Vercel Edge Function bundler for
+// api/auth/[...all].ts only resolves relative imports, not tsconfig paths.
+import { AUTH_SETUP } from "./setup";
 
 let instance: AuthServer | null = null;
 
