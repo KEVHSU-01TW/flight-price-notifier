@@ -1,5 +1,5 @@
-import { redirect } from "@tanstack/react-router";
-
-export function requireAppSession(session: unknown) {
-  if (!session) throw redirect({ to: "/sign-in" });
+// A session is present once the client confirms sign-in. Kept as a small pure
+// function so route guards (and their tests) don't need to render anything.
+export function hasAppSession(session: unknown): boolean {
+  return session != null;
 }

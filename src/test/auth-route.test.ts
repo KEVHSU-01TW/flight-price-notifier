@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { requireAppSession } from "@/lib/auth-route";
+import { hasAppSession } from "@/lib/auth-route";
 
 describe("Protected dashboard", () => {
-  it("refuses a signed-out visitor and sends them to sign-in", () => {
-    let result: unknown;
-    try { requireAppSession(null); } catch (error) { result = error; }
-    expect(result).toMatchObject({ options: { to: "/sign-in" } });
+  it("has no session for a signed-out visitor", () => {
+    expect(hasAppSession(null)).toBe(false);
   });
-  it("allows a visitor with a session without requiring an email address", () => {
-    expect(() => requireAppSession({ user: { id: "test-user" } })).not.toThrow();
+  it("has a session for a visitor without requiring an email address", () => {
+    expect(hasAppSession({ user: { id: "test-user" } })).toBe(true);
   });
 });

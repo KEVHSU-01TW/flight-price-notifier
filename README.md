@@ -22,3 +22,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deployment
+
+This is a plain Vite + React single-page app. `npm run build` produces a static
+bundle in `dist/`, ready for any static host. The included `vercel.json`
+configures Vercel's build and the SPA fallback (deep links like `/app`
+resolve to `index.html` client-side). Lovable Auth's `/api/auth/*` endpoint
+ships as a Vercel Edge Function in `api/auth/`.
