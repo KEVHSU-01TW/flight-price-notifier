@@ -1,5 +1,5 @@
 import { Plane, ArrowUpRight, Radar } from "lucide-react";
-import { lovable } from "@/integrations/lovable-client";
+import { useSession } from "@/hooks/use-session";
 import { SiteHeader, SiteFooter } from "@/components/AuthControls";
 import { useDocumentHead } from "@/lib/use-document-head";
 
@@ -14,7 +14,7 @@ export default function Dashboard() {
 
   // ProtectedRoute (in the router) already waits out isPending and redirects
   // signed-out visitors, so by the time this renders a session is present.
-  const { data: session } = lovable.auth.useSession();
+  const { data: session } = useSession();
   if (!session)
     return (
       <div className="dashboard-loading" role="status">
@@ -29,7 +29,7 @@ export default function Dashboard() {
         <div className="dashboard-heading">
           <span className="section-kicker">YOUR TRAVEL SPACE</span>
           <h1>
-            Hi {session.user.email || session.user.name || "traveler"}
+            Hi {session.user.email ?? "traveler"}
             <span className="greeting-dot">.</span>
           </h1>
           <p>很高興見到你。準備好迎接下一趟旅行了嗎？</p>

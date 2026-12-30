@@ -1,7 +1,7 @@
 import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { LockKeyhole, ArrowLeft } from "lucide-react";
-import { AuthAction, Brand, SiteFooter } from "@/components/AuthControls";
-import { lovable } from "@/integrations/lovable-client";
+import { AuthForm, Brand, SiteFooter } from "@/components/AuthControls";
+import { useSession } from "@/hooks/use-session";
 import { hasAppSession } from "@/lib/auth-route";
 import { useDocumentHead } from "@/lib/use-document-head";
 
@@ -19,7 +19,7 @@ export default function SignIn() {
 
   // Signed-in visitors skip straight to the dashboard — unless they were just
   // bounced back here with a sign-in error to show.
-  const { data: session, isPending } = lovable.auth.useSession();
+  const { data: session, isPending } = useSession();
   if (!isPending && hasAppSession(session) && !error) {
     return <Navigate to="/app" replace />;
   }
@@ -52,7 +52,7 @@ export default function SignIn() {
               <p>{errorDescription || "Please try signing in again."}</p>
             </div>
           )}
-          <AuthAction label="Sign in / 登入" prominent />
+          <AuthForm mode="signin" />
           <p className="auth-switch">
             還沒有帳號？{" "}
             <Link to="/sign-up">
@@ -61,7 +61,7 @@ export default function SignIn() {
           </p>
           <div className="auth-secure">
             <LockKeyhole size={13} />
-            Email、密碼與忘記密碼功能將在安全登入頁面開啟。
+            使用 Email 與密碼安全登入。
           </div>
         </section>
       </main>

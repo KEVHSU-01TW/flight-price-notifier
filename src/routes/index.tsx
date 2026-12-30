@@ -9,7 +9,8 @@ import {
   Sparkles,
   ShieldCheck,
 } from "lucide-react";
-import { SiteHeader, SiteFooter, AuthAction } from "@/components/AuthControls";
+import { SiteHeader, SiteFooter } from "@/components/AuthControls";
+import { Button } from "@/components/ui/button";
 import { useDocumentHead } from "@/lib/use-document-head";
 import globe from "@/assets/flight-globe.png.asset.json";
 
@@ -76,7 +77,12 @@ export default function Index() {
               <br className="desktop-break" /> when the fare drops.
             </p>
             <div className="hero-actions">
-              <AuthAction kind="signup" label="開始你的旅程" prominent />
+              <Button asChild className="cta-button">
+                <Link to="/sign-up">
+                  開始你的旅程
+                  <ArrowRight size={16} />
+                </Link>
+              </Button>
               <a className="secondary-link" href="#how-it-works">
                 了解如何運作 <ArrowDown size={16} />
               </a>

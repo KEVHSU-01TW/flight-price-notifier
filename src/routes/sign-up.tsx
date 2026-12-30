@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Send, ArrowLeft } from "lucide-react";
-import { AuthAction, Brand, SiteFooter } from "@/components/AuthControls";
+import { AuthForm, Brand, SiteFooter } from "@/components/AuthControls";
 import { RedirectIfSignedIn } from "@/components/ProtectedRoute";
 import { useDocumentHead } from "@/lib/use-document-head";
 
@@ -35,14 +35,14 @@ export default function SignUp() {
               <br />
               讓下一趟旅行，多一點可能。
             </p>
-            <AuthAction kind="signup" label="Create account / 註冊" prominent />
+            <AuthForm mode="signup" />
             <p className="auth-switch">
               已經有帳號？{" "}
               <Link to="/sign-in">
                 登入 <span>Sign in</span>
               </Link>
             </p>
-            <div className="auth-secure">註冊將在安全頁面開啟，不需要確認 email。</div>
+            <div className="auth-secure">使用 Email 與密碼建立帳號。</div>
           </section>
         </main>
         <SiteFooter />

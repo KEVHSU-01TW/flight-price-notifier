@@ -1,8 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, Link, useRouteError } from "react-router-dom";
 import { useEffect } from "react";
-import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
-import { lovable } from "@/integrations/lovable-client";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 
 // One QueryClient for the whole app lifetime: this is a client-only SPA now, so
@@ -12,11 +10,9 @@ const queryClient = new QueryClient();
 export function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
-      {/* No server-rendered session anymore: the client resolves it after mount,
-          same as any other client-only auth SDK usage. */}
-      <AuthSessionProvider client={lovable.auth} session={null}>
-        <Outlet />
-      </AuthSessionProvider>
+      {/* Session comes from useSession() (src/hooks/use-session.ts), backed
+          directly by supabase.auth — no provider needed. */}
+      <Outlet />
     </QueryClientProvider>
   );
 }

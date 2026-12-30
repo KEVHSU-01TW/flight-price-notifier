@@ -28,5 +28,7 @@ npm run dev
 This is a plain Vite + React single-page app. `npm run build` produces a static
 bundle in `dist/`, ready for any static host. The included `vercel.json`
 configures Vercel's build and the SPA fallback (deep links like `/app`
-resolve to `index.html` client-side). Lovable Auth's `/api/auth/*` endpoint
-ships as a Vercel Edge Function in `api/auth/`.
+resolve to `index.html` client-side). Authentication runs directly against
+Supabase Auth via `@supabase/supabase-js` — set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_PUBLISHABLE_KEY` in the deployment environment (see
+`src/integrations/supabase/client.ts`).
